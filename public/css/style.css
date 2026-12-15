@@ -1,0 +1,123 @@
+/* Variáveis de Cores*/
+:root {
+    --cor-principal: #0d6efd;
+    --cor-secundaria: #0a58ca;
+    --fundo-navbar: #0f172a;
+    --cor-fundo: #f8f9fa;
+}
+
+/* Estrutura Base */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cor-fundo);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: #334155;
+}
+
+main {
+    flex: 1;
+}
+
+/* Navbar */
+.navbar {
+    background: var(--fundo-navbar) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    border-radius: 20px;
+    margin: 15px auto;
+    width: 96%;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Botões Estilo Global e Efeito Hover */
+.btn {
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--cor-principal);
+    border-color: var(--cor-principal);
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: var(--cor-secundaria);
+    border-color: var(--cor-secundaria);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+}
+
+/* Cartões e Modais */
+.card, .modal-content {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.card-img-top {
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+
+/* Badges (Estado)
+ */
+.badge {
+    padding: 0.5em 0.8em;
+    border-radius: 8px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+/* Campos de Formulário (Inputs) */
+.form-control, .form-select, .input-group-text {
+    border-radius: 12px;
+    padding: 0.6rem 1rem;
+    border: 1px solid #cbd5e1;
+}
+
+/* Proteção para os cantos do grupo da password */
+.input-group > .form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.input-group > .btn.toggle-btn {
+    border-radius: 0 12px 12px 0;
+}
+
+/* Footer (Rodapé) */
+footer {
+    background-color: white;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    padding: 1.5rem 0;
+    margin-top: auto;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.02);
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: var(--cor-principal);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--cor-secundaria);
+    opacity: 0.8;
+}
+
+footer .link-hover {
+    transition: color 0.3s ease;
+}
+footer .link-hover:hover {
+    color: var(--cor-principal) !important;
+}
