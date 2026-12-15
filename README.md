@@ -1,59 +1,41 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Plataforma Web para Partilha de Equipamentos
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Projeto desenvolvido no âmbito da unidade curricular de **Programação Web** (Licenciatura em Informática — 3.º Ano, Ano Letivo 2026/2027).
 
-## About Laravel
+A aplicação centraliza a gestão, reserva e empréstimo de equipamentos físicos, substituindo registos manuais por uma plataforma web com controlo de acessos por perfil (Administrador e Utilizador Comum), dashboard analítica e API RESTful.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Membros do Grupo e Contribuições (Grupo 11)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+A gestão de tarefas foi organizada de forma colaborativa, assegurando que cada elemento implementou de ponta a ponta (Base de Dados, Interface Web e API RESTful CRUD):
 
-## Learning Laravel
+* **Luís Pacheco (2024114400)**
+  * **Recurso Principal:** `Equipments` (Migration, Model `Equipment`, `EquipmentController` Web com CRUD e pesquisa, e API RESTful CRUD `/api/equipments`).
+  * **Outras Contribuições:** Arquitetura inicial da base de dados e relações Eloquent, estrutura base das Reservas (`Reservation`) e exportação de relatórios em PDF.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+* **Miguel Medeiros (2024109933)**
+  * **Recurso Principal:** `Loans` (Migration, Model `Loan`, `LoanController` Web com gestão de levantamentos/devoluções, e API RESTful CRUD `/api/loans`).
+  * **Outras Contribuições:** Fluxo de aprovação de reservas (`ReservationController`), interface responsiva com Bootstrap 5, autenticação e controlo de acessos (`Middleware admin`), Factories/Seeders, `DashboardController` com gráficos dinâmicos (Chart.js) e notificações por e-mail.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## Funcionalidades Principais
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+* **Autenticação e Controlo de Acessos:** Perfis distintos para Utilizadores Comuns e Administradores (protegidos por middleware).
+* **Catálogo e Pesquisa de Equipamentos:** Consulta de disponibilidade em tempo real (`Disponível`, `Reservado`, `Emprestado`, `Indisponível`) com filtros e barra de pesquisa.
+* **Gestão de Reservas e Empréstimos:** Pedido de reservas online pelos utilizadores e validação de levantamentos e devoluções presenciais pela Administração.
+* **Dashboard Administrativa:** Métricas gerais e gráfico mensal de empréstimos gerado dinamicamente com **Chart.js**.
+* **Exportação e Notificações:** Geração de relatórios de histórico de empréstimos em **PDF** e envio automático de notificações por **e-mail**.
+* **API RESTful:** Endpoints JSON com operações CRUD completas para integração externa (`/api/equipments` e `/api/loans`).
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Tecnologias Utilizadas
 
-## Contributing
+* **Backend:** PHP 8+ e Laravel (Arquitetura MVC, Eloquent ORM, Migrations, Factories & Seeders)
+* **Base de Dados:** MySQL
+* **Frontend:** Blade Templates, Bootstrap 5 (layout responsivo) e Chart.js
+* **Gestão de Projeto:** Trello - https://trello.com/b/qDIwasoY/pw-gestao-de-equipamentos
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
